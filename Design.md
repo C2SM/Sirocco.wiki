@@ -27,7 +27,7 @@ Before submitting a job corresponding to a `WCTask`:
     - possibilities to make the compute node aware of I/O data paths:
         - Environment variables (could be cumbersome)
         - Command line arguments
-        - Write the relevant info into a `yaml` file (transparent ot the user), drop it in the working directory alongside a small utility code compute node would load to read it (either `import` for `python` code or `source` for `shell` code). Could look like this:
+        - Write the relevant info into a `yaml` file (transparent to the user), drop it in the working directory alongside a small utility code compute node would load to read it (either `import` for `python` code or `source` for `shell` code). Could look like this:
         
         local I/O info `yaml file`
         ```yaml
@@ -74,3 +74,17 @@ Before submitting a job corresponding to a `WCTask`:
         ```
 
 - At submission time, the absolute path of a `WCTask` working directory  is generated. It should be used to update the `abs_path` property of the output `WCData` objects. Otherwise, subsequent tasks won't be able to make use of the data.
+
+## Algorithm description (Work in Progress)
+
+- Read in `yaml` config file and expand anchors/references (probably with [PyYAML](https://pyyaml.org/wiki/PyYAMLDocumentation))
+- Validate config with [schema](https://github.com/keleshev/schema)
+- Parse config and generate the following objects:
+    - `WorkFlow`
+    - `CycleSpec`
+    - `TaskSpec`
+    - `DataSpec`
+- Unroll the workflow and create *concrete* objects:
+    - `Task`
+    - `Data`
+    - `WorkGraph` 
