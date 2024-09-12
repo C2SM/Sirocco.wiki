@@ -47,14 +47,14 @@ Before submitting a job corresponding to a `WCTask`:
         for key in "${!input_data[@]}"
         do
           echo "name : $key"
-          echo "paath: ${input_data[$key]}"
+          echo "path: ${input_data[$key]}"
         done
 
         echo "These are my output data nodes"
         for key in "${!output_data[@]}"
         do
           echo "name : $key"
-          echo "paath: ${output_data[$key]}"
+          echo "path: ${output_data[$key]}"
         done
         ```
         
@@ -74,17 +74,3 @@ Before submitting a job corresponding to a `WCTask`:
         ```
 
 - At submission time, the absolute path of a `WCTask` working directory  is generated. It should be used to update the `abs_path` property of the output `WCData` objects. Otherwise, subsequent tasks won't be able to make use of the data.
-
-## Algorithm description (Work in Progress)
-
-- Read in `yaml` config file and expand anchors/references (probably with [PyYAML](https://pyyaml.org/wiki/PyYAMLDocumentation))
-- Validate config with [schema](https://github.com/keleshev/schema)
-- Parse config and generate the following objects:
-    - `WorkFlow`
-    - `CycleSpec`
-    - `TaskSpec`
-    - `DataSpec`
-- Unroll the workflow and create *concrete* objects:
-    - `Task`
-    - `Data`
-    - `WorkGraph` 
