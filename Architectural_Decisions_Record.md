@@ -11,7 +11,7 @@ In the current yaml format we specify all data nodes in the same way, whether th
 Although available and generated data nodes are in separate sections
 
 
-```yaml=
+```yaml
 data:
   available:
     - grid_file:
@@ -40,7 +40,7 @@ And they are eventually turned into the same data structure (`core.Data`) with a
 
 When building the "unrolled" dependency graph, we also don't know whether we are building a recurring or "one-off" task node, except from their context:
 
-```yaml=
+```yaml
 cycles:
   - bimonthly_tasks:
       start_date: *root_start_date
@@ -73,7 +73,7 @@ A further constraint for the design at the moment is that we want to distinguish
 
 To this end the `TimeSeries` data structure was introduced, which takes care of storing all the data points by date for recurring nodes.
 
-```python=
+```python
 master_namelists = TimeSeries()
 master_namelists[datetime.fromisoformat("2024-01-01")] = Data.from_config(...)
 master_namelists[datetime.fromisoformat("2025-01-01")] = Data.from_config(...)
@@ -91,7 +91,7 @@ This means the checking logic to decide whether we are storing a one-off data po
     - pro: no custom container needed
     - con: either very complex or requires twice as many containers to keep recurring and one-offs apart
 
-```python=
+```python
 data: dict[str, node | TimeSeries]
 for ...:
     for ...:
@@ -130,7 +130,7 @@ for name, data_series in recurring_data.items():
         - reduces the complexity of code interfacing with `core.WorkFlow`
     - con: additional container class to maintain (however, it does *not* need to conform to standard container interfaces)
 
-```python=
+```python
 
 data = Store()
 for ...:
