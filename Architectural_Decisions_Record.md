@@ -161,9 +161,13 @@ If we were not using `TimeSeries`, this would open up the following additional o
             - or the functionality would have to be implemented external to a standard mapping and would have to do even more checking
         - If not hosted in the `Workflow` class directly, a cumbersome logic will have to be reproduced each time we need to access the nodes, like generating the `WorkGraph` or the visualization graph. If hosted in `WorkFlow`, this is not less maintenance than the `Store` and `TimeSeries` classes but less clean.
 
-## Conclusion
+## Temporary Conclusion
 
 All-in-all we (Rico, Matthieu) think `Store` is a good enough design for now, as the maintenance burden is low, given that `Sirocco` is more of an app and less of a library. Therefore `Store` should not be confronted with expectations to support any `Mapping` functionality beyond what we need inside `Sirocco` itself.
+
+## Further developments potentially affecting this design
+
+We will at some point introduce parameterized tasks (and thus data as well). This will add other dimensions to the `Store`. 
 
 ## Reasons to change
 
