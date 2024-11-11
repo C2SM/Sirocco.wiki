@@ -1,7 +1,3 @@
----
-title: Architectural Decisions Record
----
-
 # Sirocco.core.Store design
 
 ## Understanding the intended usage
