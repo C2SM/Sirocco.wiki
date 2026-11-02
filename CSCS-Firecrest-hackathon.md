@@ -15,25 +15,26 @@ This will require a minimal local config, e.g. `.config/sirocco.yaml` (or other 
 ```yaml
 remote_control:
   santis:
-    protocol: firecret
+    protocol: firecrest
     key: path/to/firecrest/token  # is it needed or can it be purely a firecrest config (like ssh)?
   machine_bla:
     protocol: ssh  # ssh protocol to be added later
 ```
 
+### Mirror config locally
+
+- That should be fast => retrieve config dir to where command is ran from. Or this way as default and potentially an CLI argument
+- Make sure to exclude `run`
+
 ### checking and monitoring
 
 commands: `verify`, `represent`, `visualize` and `stviz`
 
-These commands would retrieve the status and then execute locally.
-
-Questions:
-
-- Where to retrieve? tmp dir?
+These commands would retrieve the config dir and then execute locally.
 
 Firecrest interface:
 
-- retrieve status
+- retrieve config dir
 
 ### starting / restarting
 
@@ -46,7 +47,7 @@ sirocco start santis:/path/to/config [--config-from path/to/local/config]
 Firecrest interface:
 
 - potentially push the config dir
-- launch a SLURM job encapsulating `sirocco [re]start`
+- launch a SLURM job encapsulating `sirocco [re]start /path/to/config`
 
 ### stopping
 
@@ -65,3 +66,21 @@ sirocco start --monitor
 that
 - continuously dumps sirocco.log to local `stdout` a la `tail -f` => needs to be designed during the hackathon
 - only exits upon workflow termination with corresponding exit code
+
+
+## On hackathon day
+
+sub-tasks to work on:
+1. First batch
+  - function to split machine / config dir
+  - potentially local config (`.config/sirocco/config.yaml`)
+  - function to retrieve the config dir from the HPC
+  - function to wrap a sirocco command and submit job
+
+2. Second batch
+  - monitor/check commands: `verify`, `represent`, `visualize`, `stviz`
+  - control commands: `start`, `restart`, `stop`
+  - potentially new command: `monitor`
+
+3. sirocco-configs repo CI
+  - design
