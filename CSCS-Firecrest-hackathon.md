@@ -1,5 +1,3 @@
-# CSCS Firecrest hackathon
-
 ## Goal
 
 The participation to the hackathon will accelerate the work on enabling remote control and monitoring of Sirocco workflows (standalone engine) through Firecrest. Not only as a nice to have feature for end users but also to facilitate testing of supported configurations on the CWP and maybe the testing of the standalone orchestrator in the Sirocco CI itself.
