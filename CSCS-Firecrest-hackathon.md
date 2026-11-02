@@ -72,15 +72,15 @@ that
 
 sub-tasks to work on:
 1. First batch
-  - function to split machine / config dir
-  - potentially local config (`.config/sirocco/config.yaml`)
-  - function to retrieve the config dir from the HPC
-  - function to wrap a sirocco command and submit job
+    - function to split machine / config dir
+    - potentially local config (`.config/sirocco/config.yaml`)
+    - function to retrieve the config dir from the HPC
+    - function to wrap a sirocco command and submit job
 
 2. Second batch
-  - monitor/check commands: `verify`, `represent`, `visualize`, `stviz`
-  - control commands: `start`, `restart`, `stop`
-  - potentially new command: `monitor`
+    - monitor/check commands: `verify`, `represent`, `visualize`, `stviz`
+    - control commands: `start`, `restart`, `stop`
+    - potentially new command: `monitor`
 
 3. sirocco-configs repo CI
-  - design
+    - design
