@@ -11,9 +11,23 @@ sirocco stviz santis:/path/to/config
 
 ## Firecrest interface
 
+### Local config
+
+This will require a minimal local config, e.g. `.config/sirocco.yaml` (or other format) to store connection informations. Something like
+```yaml
+remote_control:
+  santis:
+    protocol: firecret
+    key: path/to/firecrest/token  # is it needed or can it be purely a firecrest config (like ssh)?
+  machine_bla:
+    protocol: ssh  # ssh protocol to be added later
+```
+
 ### checking and monitoring
 
-Those commands would retrieve the status and then execute locally.
+commands: `verify`, `represent`, `visualize` and `stviz`
+
+These commands would retrieve the status and then execute locally.
 
 Questions:
 
@@ -24,6 +38,8 @@ Firecrest interface:
 - retrieve status
 
 ### starting / restarting
+
+commands: `start` and `restart`
 
 ```shell
 sirocco start santis:/path/to/config [--config-from path/to/local/config]
@@ -36,6 +52,8 @@ Firecrest interface:
 
 ### stopping
 
+commands: `stop`
+
 Firecrest interface:
 
 - submit a SLURM job encapsulating `sirocco stop /path/to/config`
@@ -47,5 +65,5 @@ Implement
 sirocco start --monitor
 ```
 that
-- continuously dumps sirocco.log to local `stdout`
-- only exits upon workflow termination with corresponding 0/1 exit code
+- continuously dumps sirocco.log to local `stdout` a la `tail -f` => needs to be designed during the hackathon
+- only exits upon workflow termination with corresponding exit code
