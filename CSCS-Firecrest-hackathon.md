@@ -76,6 +76,7 @@ sub-tasks to work on:
     - [x] function to split machine / config dir
     - [ ] local config (`.config/sirocco/config.yaml`)
     - [ ] function to retrieve the config dir + state from the HPC
+    - [ ] function to push the config dir to the HPC
     - [ ] function to wrap a sirocco command and submit job
 
 2. Second batch
