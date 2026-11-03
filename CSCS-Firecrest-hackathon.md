@@ -16,8 +16,8 @@ This will require a minimal local config, e.g. `.config/sirocco/config.yaml` (or
 remote_control:
   santis:
     protocol: firecrest
-    consummer_key: XXX
-    consummer_secret: YYY
+    consumer_key: XXX
+    consumer_secret: YYY
   machine_bla:
     protocol: ssh  # ssh protocol to be added later
 ```
