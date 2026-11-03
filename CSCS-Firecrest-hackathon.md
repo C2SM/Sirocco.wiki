@@ -16,7 +16,8 @@ This will require a minimal local config, e.g. `.config/sirocco.yaml` (or other 
 remote_control:
   santis:
     protocol: firecrest
-    key: path/to/firecrest/token  # is it needed or can it be purely a firecrest config (like ssh)?
+    client_id: XXX
+    secret: YYY
   machine_bla:
     protocol: ssh  # ssh protocol to be added later
 ```
